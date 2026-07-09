@@ -26,13 +26,6 @@ const items = await Promise.all(
       <p>Ein Einblick in unsere Arbeit rund um Wien – Ihre grüne Wohlfühloase beginnt hier.</p>
     </div>
 
-    <div class="ba-intro reveal">
-      <p class="eyebrow eyebrow--center">{beforeAfter.eyebrow}</p>
-      <h3>{beforeAfter.title}</h3>
-      <p class="ba-intro__text">{beforeAfter.text}</p>
-    </div>
-    <BeforeAfter />
-
     <div class="masonry reveal">
       {items.map((item, i) => (
         <button
@@ -57,6 +50,13 @@ const items = await Promise.all(
         </button>
       ))}
     </div>
+
+    <div class="ba-intro reveal">
+      <p class="eyebrow eyebrow--center">{beforeAfter.eyebrow}</p>
+      <h3>{beforeAfter.title}</h3>
+      <p class="ba-intro__text">{beforeAfter.text}</p>
+    </div>
+    <BeforeAfter />
   </div>
 </section>
 
