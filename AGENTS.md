@@ -13,7 +13,8 @@ The target host is GitHub Pages. Real replicated pages are not implemented yet; 
 - `src/pages/` - Astro route placeholders for `/`, `/leistungen`, `/kontakt`
 - `src/layouts/`, `src/components/`, `src/styles/` - shared Astro scaffolding and design tokens
 - `src/data/squarespace-content.json` - extracted Squarespace text, metadata, navigation, links, asset references, colors, CSS variables, and tweaks
-- `public/assets/reference/` - downloaded Squarespace reference images, normalized to WebP
+- `src/assets/reference/` - photos the site renders; imported through `src/lib/images.ts` (`refImage`) and served via `astro:assets` (`<Image>`/`<Picture>`) for responsive, compressed AVIF/WebP output
+- `public/assets/reference/` - favicons plus the unused Squarespace reference archive (raw WebP, served as-is; NOT optimized)
 - `source/squarespace/` - raw fetched Squarespace HTML/CSS plus asset manifests/download logs
 - `scripts/` - repeatable extraction and asset download scripts
 - `.github/workflows/deploy.yml` - GitHub Pages deployment
@@ -25,7 +26,7 @@ For anything deeper, read the folder.
 - Do not implement or redesign the real pages unless the user asks for that phase.
 - Use `src/data/squarespace-content.json` and `source/squarespace/pages/*.html` as source of truth for content.
 - Use `source/squarespace/styles/*.css` and `src/styles/global.css` as source of truth for captured colors, font, spacing, and Squarespace tweaks.
-- Use local files from `public/assets/reference/` instead of hotlinking Squarespace images.
+- Render photos from `src/assets/reference/` via `refImage` + `astro:assets` (never hotlink Squarespace, never `public/` for photos — only `src/` images get optimized). Favicons stay in `public/assets/reference/`.
 - Preserve the public routes from the source site: `/`, `/leistungen`, `/kontakt`.
 - Keep the site German-first (`de-AT`) unless the user asks for localization.
 

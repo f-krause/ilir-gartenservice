@@ -1,7 +1,22 @@
 ---
-import { gallery } from '../data/site';
-import { asset } from '../lib/asset';
+import { Picture, getImage } from 'astro:assets';
+import { gallery, beforeAfter } from '../data/site';
+import { refImage } from '../lib/images';
 import Icon from './Icon.astro';
+import BeforeAfter from './BeforeAfter.astro';
+
+const tileWidths = [300, 450, 600, 900];
+const tileSizes = '(max-width: 480px) 100vw, (max-width: 820px) 50vw, 33vw';
+
+// Resolve each photo and generate one full-size webp for the lightbox; the tile
+// itself only downloads a small responsive variant.
+const items = await Promise.all(
+  gallery.map(async (item) => {
+    const image = refImage(item.src);
+    const full = await getImage({ src: image, format: 'webp' });
+    return { ...item, image, full: full.src };
+  }),
+);
 ---
 <section class="gallery section" id="referenzen">
   <div class="wrap">
@@ -11,14 +26,31 @@ import Icon from './Icon.astro';
       <p>Ein Einblick in unsere Arbeit rund um Wien – Ihre grüne Wohlfühloase beginnt hier.</p>
     </div>
 
+    <div class="ba-intro reveal">
+      <p class="eyebrow eyebrow--center">{beforeAfter.eyebrow}</p>
+      <h3>{beforeAfter.title}</h3>
+      <p class="ba-intro__text">{beforeAfter.text}</p>
+    </div>
+    <BeforeAfter />
+
     <div class="masonry reveal">
-      {gallery.map((img, i) => (
+      {items.map((item, i) => (
         <button
-          class={`gallery-item is-${img.span}`}
+          class={`gallery-item is-${item.span}`}
           data-lightbox={i}
-          aria-label={`Bild vergrößern: ${img.alt}`}
+          data-full={item.full}
+          aria-label={`Bild vergrößern: ${item.alt}`}
         >
-          <img src={asset(img.src)} alt={img.alt} loading="lazy" decoding="async" />
+          <Picture
+            src={item.image}
+            alt={item.alt}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={tileWidths}
+            sizes={tileSizes}
+            loading="lazy"
+            decoding="async"
+          />
           <span class="gallery-item__zoom" aria-hidden="true">
             <Icon name="arrowUpRight" size={18} />
           </span>
@@ -41,6 +73,23 @@ import Icon from './Icon.astro';
 
 <style>
   .gallery { background: var(--paper); }
+
+  .ba-intro {
+    max-width: 52ch;
+    margin: clamp(3rem, 6vw, 4.75rem) auto 0;
+    text-align: center;
+  }
+  .ba-intro h3 {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    margin-top: .85rem;
+  }
+  .ba-intro__text {
+    margin: 1rem auto 0;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    max-width: 46ch;
+  }
+
   .masonry {
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
     column-count: 3;
@@ -177,7 +226,7 @@ import Icon from './Icon.astro';
     const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox]'));
     const items = triggers.map((t) => {
       const im = t.querySelector('img') as HTMLImageElement;
-      return { src: im.src, alt: im.alt };
+      return { src: t.dataset.full || im.currentSrc || im.src, alt: im.alt };
     });
     let current = 0;
 

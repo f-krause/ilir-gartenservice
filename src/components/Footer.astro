@@ -1,6 +1,7 @@
 ---
-import { site, nav, logo } from '../data/site';
-import { asset } from '../lib/asset';
+import { Image } from 'astro:assets';
+import { site, nav, legalNav, logo } from '../data/site';
+import { refImage } from '../lib/images';
 import Icon from './Icon.astro';
 
 const year = 2026;
@@ -8,7 +9,7 @@ const year = 2026;
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <span class="footer-logo"><img src={asset(logo)} alt={site.name} width="150" height="44" /></span>
+      <span class="footer-logo"><Image src={refImage(logo)} alt={site.name} width={150} height={44} densities={[1, 2]} /></span>
       <p>{site.tagline}.</p>
     </div>
 
@@ -34,7 +35,12 @@ const year = 2026;
 
   <div class="wrap footer-bottom">
     <p>© {year} {site.name} · {site.owner}</p>
-    <p>{site.gewerbe}</p>
+    <p class="footer-credit">
+      Design &amp; Umsetzung: <a href="https://www.f-krause.at/" target="_blank" rel="noopener noreferrer">Felix Krause</a>
+    </p>
+    <nav class="footer-legal" aria-label="Rechtliches">
+      {legalNav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
   </div>
 </footer>
 
@@ -88,6 +94,17 @@ const year = 2026;
     color: rgba(255, 255, 255, .5);
   }
   .footer-bottom p { margin: 0; }
+  .footer-credit a {
+    color: rgba(255, 255, 255, .72);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: rgba(255, 255, 255, .28);
+    transition: color .2s;
+  }
+  .footer-credit a:hover { color: var(--leaf); text-decoration-color: var(--leaf); }
+  .footer-legal { display: flex; gap: 1.25rem; }
+  .footer-legal a { color: rgba(255, 255, 255, .6); transition: color .2s; }
+  .footer-legal a:hover { color: var(--leaf); }
 
   @media (max-width: 720px) {
     .footer-grid { grid-template-columns: 1fr 1fr; }

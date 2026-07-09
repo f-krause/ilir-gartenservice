@@ -1,12 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import { site, nav, logo } from '../data/site';
-import { asset } from '../lib/asset';
+import { refImage } from '../lib/images';
+import { withBase } from '../lib/base';
 import Icon from './Icon.astro';
+
+const home = withBase('#top');
 ---
 <header class="site-header" id="site-header" data-header>
   <div class="wrap-wide header-inner">
-    <a class="brand" href="#top" aria-label={`${site.name} – Startseite`}>
-      <img src={asset(logo)} alt="" width="150" height="44" class="brand-logo" />
+    <a class="brand" href={home} aria-label={`${site.name} – Startseite`}>
+      <Image src={refImage(logo)} alt="" width={150} height={44} densities={[1, 2]} class="brand-logo" />
     </a>
 
     <nav class="nav-desktop" aria-label="Hauptnavigation">

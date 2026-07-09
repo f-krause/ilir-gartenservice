@@ -1,16 +1,21 @@
 ---
+import { Picture } from 'astro:assets';
 import { site, hero } from '../data/site';
-import { asset } from '../lib/asset';
+import { refImage } from '../lib/images';
 import Icon from './Icon.astro';
 
 const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
 ---
 <section class="hero" id="top">
   <div class="hero-media">
-    <img
-      src={asset(hero.image)}
+    <Picture
+      src={refImage(hero.image)}
       alt={hero.alt}
-      width="2500" height="1406"
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
       fetchpriority="high"
       decoding="async"
     />
@@ -76,9 +81,9 @@ const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
 
   .hero-title {
     color: #fff;
-    font-size: clamp(2.7rem, 6.4vw, 5.15rem);
+    font-size: clamp(2.35rem, 5.1vw, 4.1rem);
     font-weight: 430;
-    line-height: 1.02;
+    line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 1.15rem 0 0;
     text-shadow: 0 2px 30px rgba(0, 0, 0, .28);

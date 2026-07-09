@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# Production custom-domain sitemap.
+Sitemap: https://www.ilir-gartenservice.com/sitemap-index.xml

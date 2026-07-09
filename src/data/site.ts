@@ -27,13 +27,27 @@ export const site = {
     lon: 16.2988344,
   },
   gewerbe: 'Freies Gewerbe zur Durchführung einfacher Gartenarbeiten.',
+  // NOTE FOR CLIENT: fill these in to enrich the LocalBusiness structured data
+  // (better local-search rich results). Left empty so nothing false is published.
+  // openingHours: schema.org syntax, e.g. ['Mo-Fr 08:00-17:00', 'Sa 09:00-12:00'].
+  // social: full profile URLs, e.g. ['https://www.instagram.com/...'].
+  openingHours: [] as string[],
+  social: [] as string[],
 };
 
+// Home-anchored so the shared nav also works from sub-pages (Impressum/Datenschutz).
+import { withBase } from '../lib/base';
+
 export const nav = [
-  { label: 'Leistungen', href: '#leistungen' },
-  { label: 'Referenzen', href: '#referenzen' },
-  { label: 'Über Ilir', href: '#ueber' },
-  { label: 'Kontakt', href: '#kontakt' },
+  { label: 'Leistungen', href: withBase('#leistungen') },
+  { label: 'Referenzen', href: withBase('#referenzen') },
+  { label: 'Über Ilir', href: withBase('#ueber') },
+  { label: 'Kontakt', href: withBase('#kontakt') },
+];
+
+export const legalNav = [
+  { label: 'Impressum', href: withBase('impressum') },
+  { label: 'Datenschutz', href: withBase('datenschutz') },
 ];
 
 export const values = [
@@ -81,13 +95,27 @@ export const partnerServices = [
 export const gallery = [
   { src: 'assets/reference/img-20240116-wa0012-ec209965.webp', alt: 'Frisch verlegter Rollrasen mit gestapelten Rasenrollen im Vordergrund', span: 'tall' },
   { src: 'assets/reference/img-20240114-wa0031-de47da16.webp', alt: 'Neu angelegter Rasen mit Kirschlorbeer-Hecke und Randbeet', span: 'wide' },
+  { src: 'assets/reference/img-20240114-wa0016-7c0f8657.webp', alt: 'Weitläufiger, sattgrüner Rasen mit blühenden Randbeeten im Frühling', span: 'wide' },
   { src: 'assets/reference/2-7e6f5210.webp', alt: 'Frisch vorbereiteter Boden vor der Rasenverlegung', span: 'wide' },
   { src: 'assets/reference/img-20240114-wa0017-9df8cd2c.webp', alt: 'Bewässerung eines frisch angelegten Rasens mit Trittsteinen', span: 'tall' },
+  { src: 'assets/reference/img-20240114-wa0010-e28e5725.webp', alt: 'Akkurat in Form geschnittene Thujenhecke entlang eines Gartenwegs', span: 'wide' },
   { src: 'assets/reference/img-20240114-wa0006-f18b0d12.webp', alt: 'Gepflegter, sattgrüner Rasen entlang eines Wohnhauses', span: 'tall' },
   { src: 'assets/reference/image-asset-17064483.webp', alt: 'Parkähnlicher Garten mit Formgehölzen und Blütenbeeten', span: 'wide' },
+  { src: 'assets/reference/img-20240114-wa0013-ed964470.webp', alt: 'Gepflegter Rasen beidseits eines Plattenwegs zur Terrasse', span: 'tall' },
   { src: 'assets/reference/image-asset-17064503.webp', alt: 'Blühendes Staudenbeet mit Zierlauch in voller Blüte', span: 'wide' },
   { src: 'assets/reference/img-20240114-wa0005-ca5180b7.webp', alt: 'Sorgfältig bepflanztes Rundbeet mit Ziersträuchern', span: 'tall' },
 ];
+
+/* Before/After showcase — same plot, prepared soil → finished lawn. */
+export const beforeAfter = {
+  eyebrow: 'Vorher / Nachher',
+  title: 'Aus kahler Erde wird sattes Grün.',
+  text: 'Dieselbe Fläche, ein paar Wochen Arbeit dazwischen. Ziehen Sie den Regler, um vom vorbereiteten Boden zum fertigen Rasen zu wechseln.',
+  before: { src: 'assets/reference/4-de242093.webp', alt: 'Vorbereiteter, planierter Boden vor der Neuanlage des Rasens' },
+  after: { src: 'assets/reference/5-46fac74a.webp', alt: 'Sattgrüner, dicht gewachsener Rasen nach der Fertigstellung' },
+  width: 946,
+  height: 703,
+};
 
 export const hero = {
   image: 'assets/reference/image-asset-17064470.webp',
@@ -107,3 +135,5 @@ export const about = {
 
 export const logo = 'assets/reference/logo-removebg-preview-bb6403bd.webp';
 export const favicon = 'assets/reference/favicon-ad0b4524.webp';
+// PNG fallback for browsers/crawlers that don't render WebP favicons (e.g. older Safari).
+export const faviconPng = 'assets/reference/favicon-ad0b4524.png';

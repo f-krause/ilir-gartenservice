@@ -1,6 +1,7 @@
 ---
 // The site is now a single page; this legacy route redirects to the Leistungen section.
-const target = import.meta.env.BASE_URL + '#leistungen';
+import { withBase } from '../lib/base';
+const target = withBase('#leistungen');
 ---
 <!doctype html>
 <html lang="de-AT">

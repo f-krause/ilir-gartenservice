@@ -1,0 +1,76 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+
+const { address } = site;
+---
+<LegalLayout
+  title="Datenschutzerklärung"
+  updated="Juli 2026"
+  description="Datenschutzerklärung gemäß DSGVO – Ilir Gartenservice. Diese Website nutzt keine Cookies und kein Tracking."
+>
+  <p>
+    Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Website ist eine statische Seite:
+    Sie enthält <strong>kein Kontaktformular, keine Cookies, keine Analyse-Tools und kein Tracking</strong>.
+    Personenbezogene Daten werden nur in dem unten beschriebenen, technisch notwendigen Umfang verarbeitet.
+  </p>
+
+  <h2>Verantwortlicher</h2>
+  <div class="legal-card">
+    <p><strong>{site.name}</strong> — {site.owner}</p>
+    <p>{address.street}, {address.city}, Österreich</p>
+    <p>
+      Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
+      E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+
+  <h2>Hosting (GitHub Pages)</h2>
+  <p>
+    Diese Website wird bei GitHub Pages gehostet (GitHub, Inc., 88 Colin P. Kelly Jr. Street,
+    San Francisco, CA 94107, USA). Beim Aufruf der Seite werden technisch notwendige Daten
+    (z.&nbsp;B. IP-Adresse, Datum und Uhrzeit des Zugriffs, abgerufene Datei, verwendeter Browser)
+    in Server-Logdateien verarbeitet. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO
+    (berechtigtes Interesse am sicheren und stabilen Betrieb der Website). Details:
+    <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+  </p>
+
+  <h2>Kartendarstellung (OpenStreetMap)</h2>
+  <p>
+    Zur Anzeige unseres Standorts binden wir eine Karte von OpenStreetMap ein
+    (OpenStreetMap Foundation, St John’s Innovation Centre, Cambridge, Vereinigtes Königreich).
+    Beim Laden der Karte wird Ihre IP-Adresse an OpenStreetMap übertragen, damit die Kartenkacheln
+    an Ihren Browser ausgeliefert werden können. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f
+    DSGVO (berechtigtes Interesse an einer verständlichen Standortanzeige). Weitere Informationen:
+    <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap Privacy Policy</a>.
+  </p>
+
+  <h2>Schriftarten</h2>
+  <p>
+    Alle verwendeten Schriftarten werden lokal von unserem Server ausgeliefert. Es besteht dabei
+    keine Verbindung zu Drittanbietern (z.&nbsp;B. Google Fonts), es werden keine Daten an Dritte übermittelt.
+  </p>
+
+  <h2>Kontaktaufnahme</h2>
+  <p>
+    Wenn Sie uns per Telefon, E-Mail oder WhatsApp kontaktieren, werden die von Ihnen übermittelten
+    Daten ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO).
+    Bei einer Kontaktaufnahme über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp
+    (Meta Platforms Ireland Ltd.). Der Link „Route planen“ öffnet Google Maps, wofür die
+    Datenschutzbestimmungen von Google gelten.
+  </p>
+
+  <h2>Ihre Rechte</h2>
+  <p>
+    Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung,
+    Datenübertragbarkeit und Widerspruch zu. Wenn Sie glauben, dass die Verarbeitung Ihrer Daten
+    gegen das Datenschutzrecht verstößt, können Sie sich bei der österreichischen Datenschutzbehörde
+    (<a href="https://www.dsb.gv.at" target="_blank" rel="noopener">dsb.gv.at</a>) beschweren.
+  </p>
+
+  <div class="legal-note">
+    <strong>Hinweis an den Betreiber:</strong> Diese Datenschutzerklärung beschreibt den aktuellen,
+    datensparsamen Stand der Website. Sobald Analyse-Tools, ein Kontaktformular oder weitere
+    externe Dienste hinzukommen, muss sie ergänzt werden. Vorlage ohne Gewähr, keine Rechtsberatung.
+  </div>
+</LegalLayout>

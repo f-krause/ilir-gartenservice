@@ -1,0 +1,66 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+
+const { address } = site;
+---
+<LegalLayout
+  title="Impressum"
+  updated="Juli 2026"
+  description="Impressum und Offenlegung gemäß § 5 ECG und § 25 Mediengesetz – Ilir Gartenservice, Wien."
+>
+  <p>
+    Informationspflicht laut § 5 E-Commerce-Gesetz (ECG), § 14 Unternehmensgesetzbuch (UGB),
+    § 63 Gewerbeordnung (GewO) und Offenlegungspflicht laut § 25 Mediengesetz.
+  </p>
+
+  <h2>Medieninhaber &amp; Diensteanbieter</h2>
+  <div class="legal-card">
+    <p><strong>{site.name}</strong></p>
+    <p>Inhaber: {site.owner}</p>
+    <p>{address.street}<br />{address.city}<br />Österreich</p>
+    <p>Standort: {address.venue}</p>
+    <p>
+      Telefon: <a href={site.phoneHref}>{site.phone}</a><br />
+      E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+
+  <h2>Unternehmensgegenstand</h2>
+  <p>{site.gewerbe}</p>
+
+  <h2>Gewerbe &amp; Behörden</h2>
+  <ul>
+    <li><strong>Gewerbeberechtigung:</strong> Freies Gewerbe „Durchführung einfacher Gartenarbeiten“, ausgeübt in Österreich.</li>
+    <li><strong>GISA-Zahl:</strong> 36837182</li>
+    <li><strong>Mitgliedschaft:</strong> Mitglied der Wirtschaftskammer Wien (WKO).</li>
+    <li><strong>Aufsichts-/Gewerbebehörde:</strong> Magistratisches Bezirksamt für den 16. Bezirk, Wien.</li>
+    <li><strong>Anwendbare Rechtsvorschrift:</strong> Gewerbeordnung (GewO), abrufbar unter <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener">ris.bka.gv.at</a>.</li>
+    <li><strong>Umsatzsteuer:</strong> Als Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG wird keine Umsatzsteuer berechnet. (UID-Nummer: falls vorhanden ergänzen.)</li>
+  </ul>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>
+    Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
+    Verbraucherschlichtungsstelle teilzunehmen.
+  </p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>
+    Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit,
+    Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.
+  </p>
+
+  <h2>Haftung für Links</h2>
+  <p>
+    Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss
+    haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber
+    verantwortlich.
+  </p>
+
+  <h2>Urheberrecht &amp; Bildnachweis</h2>
+  <p>
+    Die auf dieser Website veröffentlichten Inhalte und Bilder unterliegen dem österreichischen
+    Urheberrecht oder sind in Public Domain. Fotos: {site.name}.
+  </p>
+</LegalLayout>

@@ -7,8 +7,10 @@ import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/fraunces/opsz-italic.css';
 import '../styles/global.css';
 
-import { site, hero, favicon, logo } from '../data/site';
+import { getImage } from 'astro:assets';
+import { site, hero, favicon, faviconPng, logo } from '../data/site';
 import { asset } from '../lib/asset';
+import { refImage } from '../lib/images';
 
 interface Props {
   title?: string;
@@ -23,7 +25,11 @@ const {
 } = Astro.props;
 
 const canonical = Astro.url.href;
-const ogImage = new URL(asset(hero.image), Astro.site ?? Astro.url).href;
+const base = Astro.site ?? Astro.url;
+// Build-optimized 1200px webp for social share cards; logo resolves to its emitted asset URL.
+const heroOg = await getImage({ src: refImage(hero.image), width: 1200, format: 'webp' });
+const ogImage = new URL(heroOg.src, base).href;
+const ogLogo = new URL(refImage(logo).src, base).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -31,7 +37,8 @@ const jsonLd = {
   name: site.name,
   description: site.metaDescription,
   image: ogImage,
-  url: (Astro.site ?? Astro.url).href,
+  logo: ogLogo,
+  url: base.href,
   telephone: site.phone,
   email: site.email,
   founder: site.owner,
@@ -49,6 +56,9 @@ const jsonLd = {
     latitude: site.address.lat,
     longitude: site.address.lon,
   },
+  // Only emitted once the client confirms real values (see src/data/site.ts).
+  ...(site.openingHours.length ? { openingHours: site.openingHours } : {}),
+  ...(site.social.length ? { sameAs: site.social } : {}),
 };
 ---
 <!doctype html>
@@ -63,8 +73,9 @@ const jsonLd = {
     <meta name="theme-color" content="#1f4230" />
     <link rel="canonical" href={canonical} />
 
-    <link rel="icon" type="image/webp" href={asset(favicon)} />
-    <link rel="apple-touch-icon" href={asset(logo)} />
+    <link rel="icon" type="image/png" sizes="48x48" href={asset(faviconPng)} />
+    <link rel="icon" type="image/webp" sizes="144x144" href={asset(favicon)} />
+    <link rel="apple-touch-icon" href={refImage(logo).src} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_AT" />

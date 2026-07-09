@@ -27,7 +27,7 @@ pnpm extract:squarespace
 pnpm fetch:squarespace-assets
 ```
 
-GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. The default Astro base path is `/ilir-gartenservice`; set `PUBLIC_BASE_PATH=/` if deploying with a custom domain.
+GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. The production site uses the custom domain `https://www.ilir-gartenservice.com`, so Astro must be built with `PUBLIC_BASE_PATH=/`. Use `PUBLIC_BASE_PATH=/ilir-gartenservice` only when testing the repository subpath on `github.io`.
 
 ## Setup Instructions
 
