@@ -1,91 +1,220 @@
-/* Source design tokens captured from Squarespace theme CSS. */
+/*
+ * Ilir Gartenservice — design system
+ * Refined natural-editorial: warm paper canvas, one confident garden green,
+ * Fraunces (display serif) + Poppins (body). Tokens derived from the brand
+ * logo (green foliage, brown trunk) and the captured Squarespace theme.
+ */
+
 :root {
-  --color-white-hsl: 51.43 100% 98.63%;
-  --color-black-hsl: 166.67 7.32% 24.12%;
-  --color-accent-hsl: 60 100% 25.1%;
-  --color-light-accent-hsl: 34.29 43.75% 68.63%;
-  --color-dark-accent-hsl: 82 38.96% 30.2%;
+  /* Surfaces */
+  --paper: #faf8f1;        /* warm off-white page background */
+  --paper-2: #f1eee1;      /* deeper cream for alternating sections */
+  --card: #ffffff;
 
-  --color-page: hsl(var(--color-white-hsl));
-  --color-text: hsl(var(--color-black-hsl));
-  --color-accent: hsl(var(--color-accent-hsl));
-  --color-accent-light: hsl(var(--color-light-accent-hsl));
-  --color-accent-dark: hsl(var(--color-dark-accent-hsl));
-  --color-border: color-mix(in srgb, var(--color-text) 22%, transparent);
+  /* Ink */
+  --ink: #232e28;          /* near-black, faintly green — primary text */
+  --ink-soft: #57625b;     /* muted body text */
+  --ink-faint: #8a938c;    /* captions, meta */
 
-  --font-body: 'Poppins', system-ui, sans-serif;
-  --site-max-width: 1600px;
-  --site-padding: clamp(1rem, 2vw, 2rem);
-  --header-logo-height: 65px;
-  --header-mobile-logo-height: 47px;
-  --motion-duration: 0.45s;
+  /* Garden greens */
+  --green-900: #16301f;
+  --green-800: #1f4230;    /* primary dark (buttons, headings) */
+  --green-700: #2a5a3c;    /* primary */
+  --green-600: #356b47;
+  --green-500: #4a8759;
+  --leaf: #6fae4e;         /* bright leaf accent (logo foliage) */
+  --leaf-soft: #e9f1de;    /* pale green wash */
+  --earth: #7c5230;        /* brown accent (logo trunk), used sparingly */
+
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 26%, transparent);
+
+  --shadow-sm: 0 1px 2px rgba(20, 34, 24, .05), 0 3px 8px rgba(20, 34, 24, .05);
+  --shadow-md: 0 8px 26px -10px rgba(18, 44, 28, .22), 0 3px 8px rgba(18, 44, 28, .06);
+  --shadow-lg: 0 30px 70px -26px rgba(12, 40, 24, .38);
+
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Poppins', system-ui, -apple-system, Segoe UI, sans-serif;
+
+  --wrap: 1180px;
+  --wrap-wide: 1420px;
+  --gutter: clamp(1.15rem, 4.2vw, 3rem);
+  --radius: 14px;
+  --radius-lg: 24px;
+  --header-h: 74px;
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-}
+*::after { box-sizing: border-box; }
 
 html {
-  color: var(--color-text);
-  background: var(--color-page);
+  color: var(--ink);
+  background: var(--paper);
   font-family: var(--font-body);
-  line-height: 1.5;
+  font-size: clamp(16px, 0.5vw + 15px, 17.5px);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  text-rendering: optimizeLegibility;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: clip; /* clip (not hidden) avoids turning <body> into a broken scroll container */
 }
 
-a {
-  color: inherit;
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 460;
+  font-optical-sizing: auto;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  color: var(--green-900);
+  margin: 0;
+  text-wrap: balance;
 }
+
+p { margin: 0; }
+p + p { margin-top: 1em; }
+
+a { color: inherit; text-decoration: none; }
 
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
-.container {
-  width: min(100% - (var(--site-padding) * 2), var(--site-max-width));
+::selection { background: color-mix(in srgb, var(--leaf) 40%, transparent); }
+
+:focus-visible {
+  outline: 2.5px solid var(--green-700);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+  width: min(100% - var(--gutter) * 2, var(--wrap));
   margin-inline: auto;
 }
-
-.migration-placeholder {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: clamp(3rem, 8vw, 7rem) var(--site-padding);
+.wrap-wide {
+  width: min(100% - var(--gutter) * 2, var(--wrap-wide));
+  margin-inline: auto;
 }
+.section { padding-block: var(--section-y); }
 
-.migration-placeholder__panel {
-  width: min(100%, 760px);
-  border: 1px solid var(--color-border);
-  padding: clamp(1.5rem, 4vw, 3rem);
-  background: color-mix(in srgb, var(--color-page) 88%, white);
-}
-
-.migration-placeholder__eyebrow {
-  margin: 0 0 0.75rem;
-  color: var(--color-accent-dark);
-  font-size: 0.875rem;
+/* ---------- Eyebrow / kicker ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--font-body);
   font-weight: 600;
+  font-size: .76rem;
+  letter-spacing: .17em;
   text-transform: uppercase;
+  color: var(--green-700);
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  background: var(--leaf);
+}
+.eyebrow--center::after {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  background: var(--leaf);
 }
 
-.migration-placeholder__title {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 4rem);
+/* ---------- Section heading ---------- */
+.section-head { max-width: 46ch; }
+.section-head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  margin-top: 1rem;
+}
+.section-head p {
+  margin-top: 1.1rem;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  max-width: 54ch;
+}
+.section-head--center {
+  max-width: 60ch;
+  margin-inline: auto;
+  text-align: center;
+}
+.section-head--center .eyebrow { justify-content: center; }
+.section-head--center p { margin-inline: auto; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  font-family: var(--font-body);
   font-weight: 500;
-  letter-spacing: 0;
+  font-size: 1rem;
+  line-height: 1;
+  padding: .95rem 1.55rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: transform .28s var(--ease), background .25s var(--ease),
+              box-shadow .3s var(--ease), border-color .25s var(--ease), color .25s;
+}
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary { background: var(--green-800); color: #fff; box-shadow: var(--shadow-md); }
+.btn-primary:hover { background: var(--green-700); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-ghost { background: transparent; color: var(--green-800); border-color: var(--line-strong); }
+.btn-ghost:hover {
+  border-color: var(--green-700);
+  background: color-mix(in srgb, var(--green-700) 7%, transparent);
+  transform: translateY(-2px);
 }
 
-.migration-placeholder__body {
-  margin: 1rem 0 0;
-  max-width: 62ch;
-  font-size: clamp(1rem, 2vw, 1.15rem);
+.btn-white { background: #fff; color: var(--green-800); box-shadow: var(--shadow-md); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-wa { background: #25d366; color: #0a3d1c; }
+.btn-wa:hover { background: #1fc35c; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .85s var(--ease), transform .85s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,0 +1,66 @@
+---
+import { values } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="values">
+  <div class="wrap">
+    <ul class="values-grid">
+      {values.map((v, i) => (
+        <li class="value reveal" style={`--reveal-delay:${i * 90}ms`}>
+          <span class="value-icon"><Icon name={v.icon} size={22} /></span>
+          <div>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .values {
+    background: var(--paper);
+    padding-block: clamp(2.75rem, 5vw, 4.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .values-grid {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+  }
+  .value {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .value-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px; height: 46px;
+    border-radius: 13px;
+    background: var(--leaf-soft);
+    color: var(--green-700);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green-700) 12%, transparent);
+  }
+  .value h3 {
+    font-size: 1.16rem;
+    font-weight: 500;
+    margin-bottom: .3rem;
+  }
+  .value p {
+    font-size: .92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .values-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.75rem; }
+  }
+  @media (max-width: 480px) {
+    .values-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,37 +1,104 @@
 ---
+import '@fontsource/poppins/300.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '../styles/global.css';
+
+import { site, hero, favicon, logo } from '../data/site';
+import { asset } from '../lib/asset';
+
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   lang?: string;
 }
 
 const {
-  title,
-  description = 'Ilir Gartenservice - Gartenarbeiten in Wien und Umgebung.',
-  lang = 'de-AT'
+  title = `${site.name} — Gartenpflege in Wien & Umgebung`,
+  description = site.metaDescription,
+  lang = 'de-AT',
 } = Astro.props;
 
-import '@fontsource/poppins/300.css';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/700.css';
-import '../styles/global.css';
+const canonical = Astro.url.href;
+const ogImage = new URL(asset(hero.image), Astro.site ?? Astro.url).href;
 
-const canonicalHref = Astro.url.href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.metaDescription,
+  image: ogImage,
+  url: (Astro.site ?? Astro.url).href,
+  telephone: site.phone,
+  email: site.email,
+  founder: site.owner,
+  priceRange: '€€',
+  areaServed: 'Wien und Umgebung',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: '1160',
+    addressLocality: 'Wien',
+    addressCountry: 'AT',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.address.lat,
+    longitude: site.address.lon,
+  },
+};
 ---
-
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#808000" />
-    <link rel="canonical" href={canonicalHref} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#1f4230" />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/webp" href={asset(favicon)} />
+    <link rel="apple-touch-icon" href={asset(logo)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />
+
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((e) => e.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add('is-in');
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((e) => io.observe(e));
+      }
+    </script>
   </body>
 </html>

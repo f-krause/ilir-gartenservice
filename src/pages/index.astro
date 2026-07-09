@@ -1,9 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MigrationPlaceholder from '../components/MigrationPlaceholder.astro';
-import content from '../data/squarespace-content.json';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Values from '../components/Values.astro';
+import Services from '../components/Services.astro';
+import Gallery from '../components/Gallery.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
 ---
-
-<BaseLayout title={content.site.title} description={content.site.description}>
-  <MigrationPlaceholder pageName="Ilir Gartenservice" />
+<BaseLayout>
+  <Header />
+  <main>
+    <Hero />
+    <Values />
+    <Services />
+    <Gallery />
+    <About />
+    <Contact />
+  </main>
+  <Footer />
 </BaseLayout>

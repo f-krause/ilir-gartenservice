@@ -1,0 +1,115 @@
+---
+import { ownServices, partnerServices, servicesIntro } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="services section" id="leistungen">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Leistungen</p>
+      <h2>Alles für einen Garten, der sich sehen lässt.</h2>
+      <p>{servicesIntro}</p>
+    </div>
+
+    <div class="group reveal">
+      <div class="group-label"><span>Unsere Leistungen</span><i></i></div>
+      <ul class="cards">
+        {ownServices.map((s) => (
+          <li class="card">
+            <span class="card-icon"><Icon name={s.icon} size={24} /></span>
+            <h3>{s.name}</h3>
+            <p>{s.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="group reveal">
+      <div class="group-label"><span>Mit unseren Partnern</span><i></i></div>
+      <ul class="cards">
+        {partnerServices.map((s) => (
+          <li class="card card--partner">
+            <span class="card-icon"><Icon name={s.icon} size={24} /></span>
+            <h3>{s.name}</h3>
+            <p>{s.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { background: var(--paper-2); }
+
+  .group { margin-top: clamp(2.5rem, 5vw, 3.75rem); }
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.6rem;
+  }
+  .group-label span {
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--green-700);
+    white-space: nowrap;
+  }
+  .group-label i { flex: 1; height: 1px; background: var(--line); }
+
+  .cards {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+    gap: clamp(1rem, 1.8vw, 1.4rem);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.7rem 1.6rem;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in srgb, var(--green-700) 35%, transparent);
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    width: 50px; height: 50px;
+    border-radius: 13px;
+    background: var(--leaf-soft);
+    color: var(--green-700);
+    margin-bottom: 1.1rem;
+    transition: background .3s var(--ease), color .3s var(--ease);
+  }
+  .card:hover .card-icon { background: var(--green-700); color: #fff; }
+
+  .card h3 {
+    font-size: 1.24rem;
+    font-weight: 500;
+    margin-bottom: .5rem;
+  }
+  .card p {
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .card--partner {
+    background: color-mix(in srgb, var(--card) 55%, var(--paper-2));
+    border-style: dashed;
+    border-color: var(--line-strong);
+  }
+  .card--partner .card-icon {
+    background: color-mix(in srgb, var(--earth) 12%, transparent);
+    color: var(--earth);
+  }
+  .card--partner:hover .card-icon { background: var(--earth); color: #fff; }
+</style>

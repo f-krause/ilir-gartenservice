@@ -1,11 +1,18 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import MigrationPlaceholder from '../components/MigrationPlaceholder.astro';
-import content from '../data/squarespace-content.json';
-
-const page = content.pages.leistungen;
+// The site is now a single page; this legacy route redirects to the Leistungen section.
+const target = import.meta.env.BASE_URL + '#leistungen';
 ---
-
-<BaseLayout title={page.meta.title} description={page.meta.description}>
-  <MigrationPlaceholder pageName="Leistungen" />
-</BaseLayout>
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex, follow" />
+    <title>Leistungen — Ilir Gartenservice</title>
+  </head>
+  <body>
+    <p>Weiterleitung zu den <a href={target}>Leistungen</a> …</p>
+    <script is:inline set:html={`location.replace(${JSON.stringify(target)})`}></script>
+  </body>
+</html>

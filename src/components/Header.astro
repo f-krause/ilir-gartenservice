@@ -1,0 +1,204 @@
+---
+import { site, nav, logo } from '../data/site';
+import { asset } from '../lib/asset';
+import Icon from './Icon.astro';
+---
+<header class="site-header" id="site-header" data-header>
+  <div class="wrap-wide header-inner">
+    <a class="brand" href="#top" aria-label={`${site.name} – Startseite`}>
+      <img src={asset(logo)} alt="" width="150" height="44" class="brand-logo" />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Hauptnavigation">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href={site.phoneHref}>
+        <Icon name="phone" size={17} /> Anrufen
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile overlay menu (kept outside <header> so its fixed position is relative to the viewport,
+     not the backdrop-filtered header, which would otherwise become its containing block) -->
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+  <nav aria-label="Mobile Navigation">
+    <ul>
+      {nav.map((item) => <li><a href={item.href} data-nav-link>{item.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="mobile-menu__contact">
+    <a class="btn btn-primary" href={site.phoneHref}><Icon name="phone" size={18} /> {site.phone}</a>
+    <a class="btn btn-wa" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a>
+    <a class="btn btn-ghost" href={`mailto:${site.email}`}><Icon name="mail" size={18} /> E-Mail</a>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: background .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    border-bottom-color: var(--line);
+    box-shadow: 0 8px 30px -22px rgba(15, 40, 25, .5);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: min(100% - var(--gutter) * 2, var(--wrap-wide));
+  }
+
+  .brand { display: inline-flex; align-items: center; }
+  .brand-logo {
+    height: 40px;
+    width: auto;
+    transition: transform .3s var(--ease);
+  }
+  .brand:hover .brand-logo { transform: scale(1.03); }
+
+  .nav-desktop ul {
+    display: flex;
+    gap: clamp(1.2rem, 2.6vw, 2.6rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-desktop a {
+    position: relative;
+    font-size: .96rem;
+    font-weight: 450;
+    color: var(--ink);
+    padding: .35rem 0;
+    transition: color .25s;
+  }
+  .nav-desktop a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 100%; height: 1.5px;
+    background: var(--leaf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--ease);
+  }
+  .nav-desktop a:hover { color: var(--green-700); }
+  .nav-desktop a:hover::after { transform: scaleX(1); }
+
+  .header-actions { display: flex; align-items: center; gap: 1rem; }
+  .btn-sm { padding: .62rem 1.1rem; font-size: .92rem; }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px; height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform .3s var(--ease), opacity .2s var(--ease);
+  }
+
+  .mobile-menu { display: none; }
+
+  @media (max-width: 860px) {
+    .nav-desktop, .header-cta { display: none; }
+    .nav-toggle { display: flex; }
+
+    .mobile-menu {
+      display: flex;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 99;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 2.5rem var(--gutter) 3rem;
+      overflow-y: auto;
+      background: var(--paper);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+    }
+    body.nav-open .mobile-menu { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
+
+    .mobile-menu nav ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .mobile-menu nav a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--green-900);
+    }
+    .mobile-menu__contact {
+      display: grid;
+      gap: .75rem;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+
+    body.nav-open { overflow: hidden; }
+    body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    document.body.classList.toggle('nav-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  };
+
+  toggle?.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+  menu?.querySelectorAll('[data-nav-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
