@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MigrationPlaceholder from '../components/MigrationPlaceholder.astro';
+import content from '../data/squarespace-content.json';
+---
+
+<BaseLayout title={content.site.title} description={content.site.description}>
+  <MigrationPlaceholder pageName="Ilir Gartenservice" />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MigrationPlaceholder from '../components/MigrationPlaceholder.astro';
+import content from '../data/squarespace-content.json';
+
+const page = content.pages.kontakt;
+---
+
+<BaseLayout title={page.meta.title} description={page.meta.description}>
+  <MigrationPlaceholder pageName="Kontakt" />
+</BaseLayout>

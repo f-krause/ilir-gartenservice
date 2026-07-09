@@ -1,0 +1,27 @@
+{
+  "name": "ilir-gartenservice",
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "extract:squarespace": "node scripts/extract-squarespace.mjs",
+    "fetch:squarespace-assets": "node scripts/fetch-squarespace-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@astrojs/sitemap": "3.2.1",
+    "@fontsource/poppins": "^5.2.7",
+    "astro": "^4.16.0",
+    "typescript": "^5.6.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+.env*.local
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+.astro/
+
+# Logs
+*.log
+
+# Claude
+settings.local.json
+AGENTS.local.md
+CLAUDE.local.md
+.mcp.json
+
+# Migration scratch files
+.tmp_squarespace_home.html

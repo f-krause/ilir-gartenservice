@@ -1,0 +1,18 @@
+---
+interface Props {
+  pageName: string;
+}
+
+const { pageName } = Astro.props;
+---
+
+<main class="migration-placeholder">
+  <section class="migration-placeholder__panel" aria-labelledby="migration-title">
+    <p class="migration-placeholder__eyebrow">Migration scaffold</p>
+    <h1 id="migration-title" class="migration-placeholder__title">{pageName}</h1>
+    <p class="migration-placeholder__body">
+      Source content, image assets, Squarespace CSS, and extracted design tokens are captured locally.
+      This route is intentionally a placeholder until the real Astro page build starts.
+    </p>
+  </section>
+</main>
