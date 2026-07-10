@@ -156,6 +156,10 @@ const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
   }
 
   @media (max-width: 560px) {
+    .hero {
+      min-height: 0;
+      padding: calc(var(--header-h) + 2rem) 0 3rem;
+    }
     .hero-cta .btn { flex: 1 1 100%; }
     .hero-scroll { display: none; }
   }
