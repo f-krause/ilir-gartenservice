@@ -2,6 +2,7 @@
 import { Picture, getImage } from 'astro:assets';
 import { gallery, beforeAfter } from '../data/site';
 import { refImage } from '../lib/images';
+import { previewStyle, fadeIn } from '../lib/preview';
 import Icon from './Icon.astro';
 import BeforeAfter from './BeforeAfter.astro';
 
@@ -14,7 +15,7 @@ const items = await Promise.all(
   gallery.map(async (item) => {
     const image = refImage(item.src);
     const full = await getImage({ src: image, format: 'webp' });
-    return { ...item, image, full: full.src };
+    return { ...item, image, full: full.src, preview: await previewStyle(image) };
   }),
 );
 ---
@@ -32,6 +33,7 @@ const items = await Promise.all(
           class={`gallery-item is-${item.span}`}
           data-lightbox={i}
           data-full={item.full}
+          style={item.preview}
           aria-label={`Bild vergrößern: ${item.alt}`}
         >
           <Picture
@@ -43,6 +45,7 @@ const items = await Promise.all(
             sizes={tileSizes}
             loading="lazy"
             decoding="async"
+            {...fadeIn}
           />
           <span class="gallery-item__zoom" aria-hidden="true">
             <Icon name="arrowUpRight" size={18} />

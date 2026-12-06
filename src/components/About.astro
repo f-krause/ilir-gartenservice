@@ -2,21 +2,28 @@
 import { Picture } from 'astro:assets';
 import { about, site } from '../data/site';
 import { refImage } from '../lib/images';
+import { previewStyle, fadeIn } from '../lib/preview';
 import Icon from './Icon.astro';
+
+const aboutImage = refImage(about.image);
+const aboutPreview = await previewStyle(aboutImage, 'center 30%');
 ---
 <section class="about section" id="ueber">
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <Picture
-        src={refImage(about.image)}
-        alt={about.alt}
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-        widths={[400, 560, 800, 1120]}
-        sizes="(max-width: 820px) 90vw, 40vw"
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="about-photo" style={aboutPreview}>
+        <Picture
+          src={aboutImage}
+          alt={about.alt}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[400, 560, 800, 1120]}
+          sizes="(max-width: 820px) 90vw, 40vw"
+          loading="lazy"
+          decoding="async"
+          {...fadeIn}
+        />
+      </div>
     </div>
 
     <div class="about-body reveal" style="--reveal-delay:120ms">
@@ -53,6 +60,12 @@ import Icon from './Icon.astro';
     border-radius: var(--radius-lg);
     background: var(--leaf-soft);
     z-index: 0;
+  }
+  /* Carries the blurred preview the photo fades in over; above the decorative block. */
+  .about-photo {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--radius-lg);
   }
   .about-media img {
     position: relative;

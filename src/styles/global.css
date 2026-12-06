@@ -98,6 +98,16 @@ picture {
   display: contents;
 }
 
+/* Photos with a blurred preview on their frame (src/lib/preview.ts) stay hidden until fully loaded,
+   then fade in over it, so a slow connection shows the preview and then the sharp photo rather than
+   one painting top-down. Without scripting the onload hook can't run, so photos just show. An
+   animation, not a transition, so the gallery's hover zoom keeps its own transition. */
+@media (scripting: enabled) {
+  img[data-fade]:not([data-loaded]) { opacity: 0; }
+}
+img[data-fade][data-loaded] { animation: photo-in .35s ease-out; }
+@keyframes photo-in { from { opacity: 0; } }
+
 ::selection { background: color-mix(in srgb, var(--leaf) 40%, transparent); }
 
 :focus-visible {
