@@ -2,15 +2,18 @@
 import { Picture } from 'astro:assets';
 import { beforeAfter as ba } from '../data/site';
 import { refImage } from '../lib/images';
+import { previewStyle, fadeIn } from '../lib/preview';
 
 const sizes = '(max-width: 900px) 100vw, 900px';
 const widths = [560, 768, 946];
+// The stage shows the blurred "after" photo until both photos have loaded and faded in.
+const preview = await previewStyle(refImage(ba.after.src));
 ---
 <div class="ba reveal">
   <div
     class="ba-stage"
     data-ba
-    style={`--ratio:${ba.width} / ${ba.height}`}
+    style={`--ratio:${ba.width} / ${ba.height};${preview ?? ''}`}
   >
     <Picture
       class="ba-img ba-img--after"
@@ -23,6 +26,7 @@ const widths = [560, 768, 946];
       loading="lazy"
       decoding="async"
       draggable={false}
+      {...fadeIn}
     />
     <Picture
       class="ba-img ba-img--before"
@@ -35,6 +39,7 @@ const widths = [560, 768, 946];
       loading="lazy"
       decoding="async"
       draggable={false}
+      {...fadeIn}
     />
 
     <span class="ba-tag ba-tag--before" aria-hidden="true">Vorher</span>

@@ -2,14 +2,17 @@
 import { Picture } from 'astro:assets';
 import { site, hero } from '../data/site';
 import { refImage } from '../lib/images';
+import { previewStyle, fadeIn } from '../lib/preview';
 import Icon from './Icon.astro';
 
 const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
+const heroImage = refImage(hero.image);
+const heroPreview = await previewStyle(heroImage, 'center 62%');
 ---
 <section class="hero" id="top">
-  <div class="hero-media">
+  <div class="hero-media" style={heroPreview}>
     <Picture
-      src={refImage(hero.image)}
+      src={heroImage}
       alt={hero.alt}
       formats={['avif', 'webp']}
       fallbackFormat="webp"
@@ -18,6 +21,7 @@ const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
       loading="eager"
       fetchpriority="high"
       decoding="async"
+      {...fadeIn}
     />
     <div class="hero-scrim"></div>
   </div>
@@ -64,6 +68,8 @@ const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
     object-position: center 62%;
     animation: heroZoom 16s var(--ease) both;
   }
+  /* Keeps the zoom when the photo fades in over its preview (global.css, img[data-fade]). */
+  .hero-media img[data-loaded] { animation: heroZoom 16s var(--ease) both, photo-in .35s ease-out; }
   .hero-scrim {
     position: absolute; inset: 0;
     background:
@@ -151,7 +157,7 @@ const trust = ['Zuverlässig', 'Professionell', 'Fairer Preis'];
 
   @media (prefers-reduced-motion: reduce) {
     .hero-el { opacity: 1; animation: none; }
-    .hero-media img { animation: none; }
+    .hero-media img, .hero-media img[data-loaded] { animation: none; }
     .hero-scroll :global(svg) { animation: none; }
   }
 
